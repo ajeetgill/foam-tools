@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [ 20, 24 ]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the private scan reads every commit
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # the class lint and CSS audit tests load foam3 itself; without FOAM3_DIR they are skipped
+      - name: Check out foam3
+        uses: actions/checkout@v4
+        with:
+          repository: foam-foundation/foam3
+          ref: development
+          path: foam3-checkout
+          fetch-depth: 1
+      - name: Tests
+        run: npm test
+        env:
+          FOAM3_DIR: ${{ github.workspace }}/foam3-checkout
+      - name: Private scan of every commit
+        run: node scripts/private-scan.js --history
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # `claude plugin validate` needs no sign-in (checked with an empty config folder). Installing the CLI from npm
+      # on a CI runner was not tried before this file was written.
+      - name: Install the Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate both plugins
+        run: |
+          claude plugin validate plugins/agent-checks --strict
+          claude plugin validate plugins/foam3-traps --strict

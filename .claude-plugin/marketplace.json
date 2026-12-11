@@ -6,30 +6,22 @@
   },
   "plugins": [
     {
+      "name": "agent-checks",
+      "source": "./plugins/agent-checks",
+      "description": "Checks the lines a change adds, the end of each turn, and keeps an event log and a scorecard. Any git repo."
+    },
+    {
+      "name": "foam3-traps",
+      "source": "./plugins/foam3-traps",
+      "description": "Catches known foam3 traps: clashing constants, unregistered tests, test runs that only look green. Needs agent-checks."
+    },
+    {
       "name": "foam-type-check",
       "source": {
         "source": "github",
         "repo": "ajeetgill/foam-type-check"
       },
       "description": "FTypechecks: type-checks FOAM3 model code with the TypeScript checker after each edit."
-    },
-    {
-      "name": "agent-checks",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/ajeetgill/agent-checks.git",
-        "path": "plugins/agent-checks"
-      },
-      "description": "Checks the lines a change adds, the end of each turn, and keeps an event log and a scorecard. Any git repo."
-    },
-    {
-      "name": "foam-checks",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/ajeetgill/agent-checks.git",
-        "path": "plugins/foam-checks"
-      },
-      "description": "foam3 checks: trap rules, class lint, test gate, CSS audit and hints. Needs agent-checks."
     }
   ]
 }

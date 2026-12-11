@@ -1,0 +1,19 @@
+{
+  "name": "agent-checks",
+  "version": "0.1.0",
+  "description": "Rule rows for the lines a commit adds, checks on the agent's last message, an event log of every check, and a scorecard. For any git repo.",
+  "author": {
+    "name": "Ajeet Gill"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "lint",
+    "git-hooks",
+    "stop-hook",
+    "harness"
+  ],
+  "repository": "https://github.com/ajeetgill/foam-tools",
+  "network": {
+    "hosts": []
+  }
+}

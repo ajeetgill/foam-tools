@@ -1,0 +1,8 @@
+// Made-up rule rows for the CSS audit tests: one per kind of rule (declaration, selector, block) and a warning.
+p({ "id": "size-text", "where": "declaration", "match": "^(font-size|line-height)$", "allow": ["token", "var", "keyword:inherit|normal|0|1|1\\.[0-9]+"], "advice": "a text token: $text-s, $text-m" })
+p({ "id": "size-round", "where": "declaration", "match": "^border-radius(-.*)?$", "allow": ["token", "var", "percent", "keyword:0|inherit"], "advice": "a corner token: $round-s, $round-m (50% for a circle)" })
+p({ "id": "size-layer", "where": "declaration", "match": "^z-index$", "allow": ["token", "var", "keyword:auto|0|1|-1"], "level": "error", "advice": "a layer token: $layer-up, $layer-top" })
+p({ "id": "size-gap", "where": "declaration", "match": "^(padding|margin|gap|row-gap|column-gap)(-.*)?$", "allow": ["token", "var", "percent", "keyword:0|auto|inherit"], "advice": "a gap token: $gap-s, $gap-m" })
+p({ "id": "size-shadow", "where": "declaration", "match": "^box-shadow$", "allow": ["token", "var", "keyword:0|none|inset"], "level": "warn", "advice": "a shadow token: $lift-s, $lift-m" })
+p({ "id": "own-part", "where": "selector", "match": "<<(card|chip)\\b", "outside": "src/ui/", "advice": "the shared part in src/ui" })
+p({ "id": "flex-only", "where": "block", "match": "^(display|flex-direction|gap|row-gap|column-gap|align-items)$", "requires": ["^display$=^(inline-)?flex$", "^(row-|column-)?gap$"], "advice": "the Flex part" })

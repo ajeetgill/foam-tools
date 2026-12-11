@@ -1,0 +1,18 @@
+{
+  "name": "foam3-traps",
+  "version": "0.1.0",
+  "description": "Rule rows and tools for apps built on foam3: foam3 traps in added lines, a class lint, a test registration gate, a CSS audit engine and lookup hints. Needs agent-checks.",
+  "author": {
+    "name": "Ajeet Gill"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "foam3",
+    "lint",
+    "git-hooks"
+  ],
+  "repository": "https://github.com/ajeetgill/foam-tools",
+  "dependencies": [
+    "agent-checks"
+  ]
+}

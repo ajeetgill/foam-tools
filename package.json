@@ -1,0 +1,12 @@
+{
+  "name": "agent-checks-repo",
+  "private": true,
+  "description": "Two Claude Code plugins: agent-checks (rule engine, Stop checks, event log) and foam3-traps (rules for foam3 apps).",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test scripts/test/*.test.js plugins/*/test/*.test.js",
+    "scan": "node scripts/private-scan.js --tree",
+    "scan:history": "node scripts/private-scan.js --history"
+  }
+}
