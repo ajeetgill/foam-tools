@@ -1,0 +1,35 @@
+{
+  "name": "foam-tools",
+  "description": "Claude Code plugins for FOAM3 development and agent checks.",
+  "owner": {
+    "name": "Ajeet Gill"
+  },
+  "plugins": [
+    {
+      "name": "foam-type-check",
+      "source": {
+        "source": "github",
+        "repo": "ajeetgill/foam-type-check"
+      },
+      "description": "FTypechecks: type-checks FOAM3 model code with the TypeScript checker after each edit."
+    },
+    {
+      "name": "agent-checks",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ajeetgill/agent-checks.git",
+        "path": "plugins/agent-checks"
+      },
+      "description": "Checks the lines a change adds, the end of each turn, and keeps an event log and a scorecard. Any git repo."
+    },
+    {
+      "name": "foam-checks",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ajeetgill/agent-checks.git",
+        "path": "plugins/foam-checks"
+      },
+      "description": "foam3 checks: trap rules, class lint, test gate, CSS audit and hints. Needs agent-checks."
+    }
+  ]
+}
